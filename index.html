@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Michyguik · Diamantes Mobile Legends</title>
-<meta name="description" content="Recarga diamantes de Mobile Legends rápido y seguro con Michyguik.">
+<title>Michystore · Diamantes Mobile Legends</title>
+<meta name="description" content="Recarga diamantes de Mobile Legends rápido y seguro con Michystore.">
 <link rel="icon" href="01-01-gatito-abrazando-diamante.png">
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -118,7 +118,7 @@
 
 <header>
   <div class="wrap">
-    <a href="#" class="logo"><img src="01-01-gatito-abrazando-diamante.png" alt="Michyguik">Michyguik</a>
+    <a href="#" class="logo"><img src="01-01-gatito-abrazando-diamante.png" alt="Michystore">Michystore</a>
     <nav>
       <a href="#tienda">Diamantes</a>
       <a href="#como">¿Cómo comprar?</a>
@@ -200,7 +200,7 @@
       <a href="https://discord.gg/vsARctEyzz" target="_blank">Discord</a>
       <a href="https://tiktok.com/@michyguik" target="_blank">TikTok</a>
     </div>
-    <small>© 2026 Michyguik · Hecho con 💗</small>
+    <small>© 2026 Michystore · Hecho con 💗</small>
   </div>
 </footer>
 
@@ -427,7 +427,7 @@
     if (sel === null) return aviso('Elige un paquete de diamantes 💎');
     if (!uid || !zona) return aviso('Escribe tu ID y tu zona 🐾');
     const pk = PAQUETES[sel];
-    const msg = `¡Hola Michyguik! 💗 Quiero comprar:\n\n💎 ${pk.nombre}`+(pk.detalle?` (${pk.detalle})`:'')+` - ${MONEDA}${pk.precio.toFixed(2)}\n🆔 ID: ${uid} (${zona})` + (nick ? `\n👤 Nick: ${nick}` : '') + `\n💳 Pago: ${pago}`;
+    const msg = `¡Hola Michystore! 💗 Quiero comprar:\n\n💎 ${pk.nombre}`+(pk.detalle?` (${pk.detalle})`:'')+` - ${MONEDA}${pk.precio.toFixed(2)}\n🆔 ID: ${uid} (${zona})` + (nick ? `\n👤 Nick: ${nick}` : '') + `\n💳 Pago: ${pago}`;
     if (!WHATSAPP) return aviso('El número de WhatsApp aún no está configurado');
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
   };
