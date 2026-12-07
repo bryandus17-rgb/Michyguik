@@ -63,6 +63,14 @@
   .pack .lbl{font-size:.8rem;color:var(--gris)}
   .pack .precio{margin-top:6px;font-weight:700;color:var(--rosa-osc)}
 
+  .tabs{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+  .tab{flex:1;min-width:110px;background:#fff;border:2px solid var(--borde);border-radius:16px;padding:12px;font-family:inherit;font-weight:700;font-size:1rem;color:var(--gris);cursor:pointer;transition:.2s}
+  .tab:hover{border-color:var(--rosa)}
+  .tab.act{background:var(--rosa-osc);border-color:var(--rosa-osc);color:#fff}
+  .pack img{width:100%;height:110px;object-fit:contain;margin-bottom:6px}
+  .pack .det{font-size:.78rem;color:var(--gris);margin-top:2px}
+  .pack .lim{display:inline-block;margin-top:5px;font-size:.7rem;font-weight:700;background:var(--rosa-suave);color:var(--rosa-osc);padding:2px 8px;border-radius:999px}
+  .pack .rec{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--rosa-osc);color:#fff;font-size:.65rem;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
   .pedido{background:#fff;border:1px solid var(--borde);border-radius:22px;padding:22px;position:sticky;top:84px}
   .pedido h3{margin-bottom:14px;display:flex;align-items:center;gap:10px}
   .pedido h3 img{width:42px;height:42px;border-radius:50%;object-fit:cover}
@@ -139,9 +147,9 @@
 <section class="tienda" id="tienda">
   <div class="wrap">
     <h2>Elige tus diamantes</h2>
-    <p class="sub">Toca un paquete y completa tus datos</p>
+    <p class="sub">Elige una categoría, toca un paquete y completa tus datos</p>
     <div class="tienda-grid">
-      <div class="paquetes" id="paquetes"></div>
+      <div><div class="tabs" id="tabs"></div><div class="paquetes" id="paquetes"></div></div>
 
       <aside class="pedido">
         <h3><img src="01-10-gatito-regalando-diamante.png" alt="">Tu pedido</h3>
@@ -159,7 +167,7 @@
         </select>
         <div class="resumen">
           <div id="resPack">Aún no eliges un paquete</div>
-          <div class="tot"><span>Total</span><span id="resTotal">$0.00</span></div>
+          <div class="tot"><span>Total</span><span id="resTotal">S/ 0.00</span></div>
         </div>
         <button class="btn" id="comprar">Comprar por WhatsApp</button>
         <p class="nota">Te llevará a WhatsApp con tu pedido ya escrito</p>
@@ -200,29 +208,207 @@
   // ⚠️ PON AQUÍ TU NÚMERO DE WHATSAPP (con código de país, sin + ni espacios). Ej: "51987654321"
   const WHATSAPP = "";
 
+  // Precios tomados de Precios_Michyguik.xlsx
   const PAQUETES = [
-    [86,1.40],[172,3.00],[257,4.20],[343,5.60],[600,9.90],[706,11.20],
-    [1049,17.00],[1135,18.40],[1584,25.60],[1755,28.50],[2195,33.00],
-    [3688,55.00],[5532,83.00],[7727,117.00],[9220,140.00],[18791,279.00],[24323,361.00]
-  ];
-  const MONEDA = "$";
+ {
+  "cat": "Diamantes",
+  "nombre": "23 Diamantes",
+  "detalle": "",
+  "limite": "",
+  "precio": 1.99,
+  "rec": false,
+  "img": "diamantes-1-gema-azul-clasica.png"
+ },
+ {
+  "cat": "Diamantes",
+  "nombre": "47 Diamantes",
+  "detalle": "",
+  "limite": "",
+  "precio": 3.5,
+  "rec": false,
+  "img": "diamantes-1-gema-azul-clasica.png"
+ },
+ {
+  "cat": "Diamantes",
+  "nombre": "86 Diamantes",
+  "detalle": "",
+  "limite": "",
+  "precio": 5.5,
+  "rec": false,
+  "img": "diamantes-2-tres-gemas-azules.png"
+ },
+ {
+  "cat": "Diamantes",
+  "nombre": "172 Diamantes",
+  "detalle": "",
+  "limite": "",
+  "precio": 9.99,
+  "rec": false,
+  "img": "diamantes-2-tres-gemas-azules.png"
+ },
+ {
+  "cat": "Diamantes",
+  "nombre": "257 Diamantes",
+  "detalle": "",
+  "limite": "",
+  "precio": 15.75,
+  "rec": false,
+  "img": "pila-de-diamantes-azules.png"
+ },
+ {
+  "cat": "Diamantes",
+  "nombre": "343 Diamantes",
+  "detalle": "",
+  "limite": "",
+  "precio": 20.75,
+  "rec": false,
+  "img": "pila-de-diamantes-azules.png"
+ },
+ {
+  "cat": "Diamantes",
+  "nombre": "706 Diamantes",
+  "detalle": "",
+  "limite": "",
+  "precio": 40.55,
+  "rec": true,
+  "img": "michi-naranja-lanzando-diamantes-azules.png"
+ },
+ {
+  "cat": "Diamantes",
+  "nombre": "1498 Diamantes",
+  "detalle": "",
+  "limite": "",
+  "precio": 81.45,
+  "rec": false,
+  "img": "cofre-plateado-con-diamantes-azules-y-michi-negro-curioso.png"
+ },
+ {
+  "cat": "Diamantes",
+  "nombre": "2195 Diamantes",
+  "detalle": "",
+  "limite": "",
+  "precio": 114,
+  "rec": false,
+  "img": "cofre-morado-con-diamantes-azules-y-michi-naranja.png"
+ },
+ {
+  "cat": "Diamantes",
+  "nombre": "3688 Diamantes",
+  "detalle": "",
+  "limite": "",
+  "precio": 147.3,
+  "rec": false,
+  "img": "cofre-morado-con-michi-naranja-de-pie-y-diamante-azul.png"
+ },
+ {
+  "cat": "Diamantes",
+  "nombre": "5532 Diamantes",
+  "detalle": "",
+  "limite": "",
+  "precio": 295.42,
+  "rec": false,
+  "img": "cofre-morado-con-michi-naranja-de-pie-y-diamante-azul.png"
+ },
+ {
+  "cat": "Diamantes",
+  "nombre": "9288 Diamantes",
+  "detalle": "",
+  "limite": "",
+  "precio": 490.2,
+  "rec": false,
+  "img": "cofre-morado-con-michi-naranja-de-pie-y-diamante-azul.png"
+ },
+ {
+  "cat": "Pases",
+  "nombre": "Paquete Semanal Élite",
+  "detalle": "55 💎 + 20 cristales de aurora",
+  "limite": "1 por semana",
+  "precio": 3.9,
+  "rec": false,
+  "img": "pase-semanal-con-cinta-dorada-y-estrella.png"
+ },
+ {
+  "cat": "Pases",
+  "nombre": "Pase Semanal",
+  "detalle": "80 💎 al instante + 20 💎 por día (7 días)",
+  "limite": "7 días",
+  "precio": 7.5,
+  "rec": false,
+  "img": "pase-semanal-con-cinta-dorada-y-estrella.png"
+ },
+ {
+  "cat": "Pases",
+  "nombre": "Paquete Mensual Épico",
+  "detalle": "275 💎 + 180 cristales de aurora",
+  "limite": "1 por mes",
+  "precio": 16.5,
+  "rec": false,
+  "img": "paquete-mensual-epico.png"
+ },
+ {
+  "cat": "Pases",
+  "nombre": "Pase Crepuscular",
+  "detalle": "200 tickets al instante",
+  "limite": "1 por cuenta",
+  "precio": 32.72,
+  "rec": false,
+  "img": "pase-crepuscular.png"
+ },
+ {
+  "cat": "Combos",
+  "nombre": "172 Diamantes + Pase Semanal",
+  "detalle": "252 💎 al instante + 20 💎 por día",
+  "limite": "Con pase",
+  "precio": 16.75,
+  "rec": false,
+  "img": "combos-1-diamante-y-dos-tarjetas.png"
+ },
+ {
+  "cat": "Combos",
+  "nombre": "257 Diamantes + Pase Semanal",
+  "detalle": "337 💎 al instante + 20 💎 por día",
+  "limite": "Con pase",
+  "precio": 21.49,
+  "rec": false,
+  "img": "combos-2-caja-de-regalo-con-pases-y-diamantes.png"
+ }
+];
+  const MONEDA = "S/ ";
+  const CATS = [["Diamantes","💎 Diamantes"],["Pases","🎟️ Pases"],["Combos","🎁 Combos"]];
   let sel = null;
-
   const cont = document.getElementById('paquetes');
-  PAQUETES.forEach(([d,p],i)=>{
-    const el = document.createElement('div');
-    el.className = 'pack';
-    el.innerHTML = `<div class="gema">💎</div><div class="cant">${d.toLocaleString('es-PE')}</div><div class="lbl">diamantes</div><div class="precio">${MONEDA}${p.toFixed(2)}</div>`;
-    el.onclick = ()=>{
-      document.querySelectorAll('.pack').forEach(x=>x.classList.remove('sel'));
-      el.classList.add('sel');
-      sel = i;
-      document.getElementById('resPack').textContent = `💎 ${d.toLocaleString('es-PE')} diamantes`;
-      document.getElementById('resTotal').textContent = MONEDA + p.toFixed(2);
-      if (window.innerWidth < 850) document.querySelector('.pedido').scrollIntoView({behavior:'smooth'});
-    };
-    cont.appendChild(el);
+  const tabs = document.getElementById('tabs');
+
+  function mostrar(cat){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('act', t.dataset.cat===cat));
+    cont.innerHTML='';
+    PAQUETES.forEach((p,i)=>{
+      if(p.cat!==cat) return;
+      const el=document.createElement('div');
+      el.className='pack'+(sel===i?' sel':'');
+      el.innerHTML=(p.rec?'<span class="rec">RECOMENDADO</span>':'')+
+        `<img src="${encodeURI(p.img)}" alt="" loading="lazy"><div class="cant">${p.nombre}</div>`+
+        (p.detalle?`<div class="det">${p.detalle}</div>`:'')+
+        (p.limite?`<span class="lim">${p.limite}</span>`:'')+
+        `<div class="precio">${MONEDA}${p.precio.toFixed(2)}</div>`;
+      el.onclick=()=>{
+        sel=i;
+        document.querySelectorAll('.pack').forEach(x=>x.classList.remove('sel'));
+        el.classList.add('sel');
+        document.getElementById('resPack').textContent=p.nombre+(p.limite?` (${p.limite})`:'');
+        document.getElementById('resTotal').textContent=MONEDA+p.precio.toFixed(2);
+        if(window.innerWidth<850) document.querySelector('.pedido').scrollIntoView({behavior:'smooth'});
+      };
+      cont.appendChild(el);
+    });
+  }
+  CATS.forEach(([k,l])=>{
+    const b=document.createElement('button');
+    b.className='tab'; b.dataset.cat=k; b.textContent=l;
+    b.onclick=()=>mostrar(k);
+    tabs.appendChild(b);
   });
+  mostrar('Diamantes');
 
   function aviso(t){
     const el = document.getElementById('toast');
@@ -237,8 +423,8 @@
     const pago = document.getElementById('pago').value;
     if (sel === null) return aviso('Elige un paquete de diamantes 💎');
     if (!uid || !zona) return aviso('Escribe tu ID y tu zona 🐾');
-    const [d,p] = PAQUETES[sel];
-    const msg = `¡Hola Michyguik! 💗 Quiero comprar:\n\n💎 ${d} diamantes - ${MONEDA}${p.toFixed(2)}\n🆔 ID: ${uid} (${zona})` + (nick ? `\n👤 Nick: ${nick}` : '') + `\n💳 Pago: ${pago}`;
+    const pk = PAQUETES[sel];
+    const msg = `¡Hola Michyguik! 💗 Quiero comprar:\n\n💎 ${pk.nombre}`+(pk.detalle?` (${pk.detalle})`:'')+` - ${MONEDA}${pk.precio.toFixed(2)}\n🆔 ID: ${uid} (${zona})` + (nick ? `\n👤 Nick: ${nick}` : '') + `\n💳 Pago: ${pago}`;
     if (!WHATSAPP) return aviso('El número de WhatsApp aún no está configurado');
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
   };
