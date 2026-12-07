@@ -65,6 +65,8 @@
 
   .tabs{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
   .tab{flex:1;min-width:110px;background:#fff;border:2px solid var(--borde);border-radius:16px;padding:12px;font-family:inherit;font-weight:700;font-size:1rem;color:var(--gris);cursor:pointer;transition:.2s}
+  .tab{display:flex;align-items:center;justify-content:center;gap:8px}
+  .tab img{width:34px;height:34px;object-fit:contain}
   .tab:hover{border-color:var(--rosa)}
   .tab.act{background:var(--rosa-osc);border-color:var(--rosa-osc);color:#fff}
   .pack img{width:100%;height:110px;object-fit:contain;margin-bottom:6px}
@@ -374,7 +376,8 @@
  }
 ];
   const MONEDA = "S/ ";
-  const CATS = [["Diamantes","💎 Diamantes"],["Pases","🎟️ Pases"],["Combos","🎁 Combos"]];
+  const CARP = "imagenes de los paquetes/";
+  const CATS = [["Diamantes","Diamantes","diamantes-1-gema-azul-clasica.png"],["Pases","Pases","pase-semanal-con-cinta-dorada-y-estrella.png"],["Combos","Combos","combos-2-caja-de-regalo-con-pases-y-diamantes.png"]];
   let sel = null;
   const cont = document.getElementById('paquetes');
   const tabs = document.getElementById('tabs');
@@ -402,9 +405,9 @@
       cont.appendChild(el);
     });
   }
-  CATS.forEach(([k,l])=>{
+  CATS.forEach(([k,l,im])=>{
     const b=document.createElement('button');
-    b.className='tab'; b.dataset.cat=k; b.textContent=l;
+    b.className='tab'; b.dataset.cat=k; b.innerHTML=`<img src="${encodeURI(CARP+im)}" alt="">${l}`;
     b.onclick=()=>mostrar(k);
     tabs.appendChild(b);
   });
