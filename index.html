@@ -73,6 +73,13 @@
   .pack .det{font-size:.78rem;color:var(--gris);margin-top:2px}
   .pack .lim{display:inline-block;margin-top:5px;font-size:.7rem;font-weight:700;background:var(--rosa-suave);color:var(--rosa-osc);padding:2px 8px;border-radius:999px}
   .pack .rec{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--rosa-osc);color:#fff;font-size:.65rem;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .in-id{border-color:#f3a0a0}.in-id:focus{border-color:#eb2828}
+  .in-sv{border-color:#f3dc8a}.in-sv:focus{border-color:#e0b400}
+  .ayuda{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--rosa-osc);color:#fff;font-size:.75rem;cursor:pointer;margin-left:4px;vertical-align:middle}
+  .ayuda-pop{display:none;position:absolute;top:26px;left:50%;transform:translateX(-50%);width:300px;background:#fff;border:1px solid var(--borde);border-radius:14px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.15);z-index:30;font-size:.82rem;font-weight:500;color:var(--texto);text-align:left;line-height:1.4}
+  .ayuda-pop img{width:100%;border-radius:10px;margin-bottom:6px}
+  .ayuda:hover .ayuda-pop,.ayuda:focus .ayuda-pop,.ayuda:focus-within .ayuda-pop{display:block}
+  @media(max-width:600px){.ayuda-pop{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:90vw}}
   .pedido{background:#fff;border:1px solid var(--borde);border-radius:22px;padding:22px;position:sticky;top:84px}
   .pedido h3{margin-bottom:14px;display:flex;align-items:center;gap:10px}
   .pedido h3 img{width:42px;height:42px;border-radius:50%;object-fit:cover}
@@ -156,8 +163,8 @@
       <aside class="pedido">
         <h3><img src="01-10-gatito-regalando-diamante.png" alt="">Tu pedido</h3>
         <div class="fila">
-          <div><label for="uid">ID de usuario</label><input id="uid" inputmode="numeric" placeholder="Ej: 12345678"></div>
-          <div><label for="zona">Zona</label><input id="zona" inputmode="numeric" placeholder="Ej: 1234"></div>
+          <div><label for="uid">ID <span class="ayuda" tabindex="0">?<span class="ayuda-pop"><img src="ayuda-id-server.png" alt="Dónde está el ID y el Server"><b>ID</b> = número en el <b style="color:#eb2828">cuadro rojo</b><br><b>Server</b> = número entre paréntesis en el <b style="color:#c9a000">cuadro amarillo</b><br><small>Perfil del juego → toca tu foto</small></span></span></label><input id="uid" class="in-id" inputmode="numeric" placeholder="Ej: 758240369"></div>
+          <div><label for="zona">Server <span class="ayuda" tabindex="0">?<span class="ayuda-pop"><img src="ayuda-id-server.png" alt="Dónde está el ID y el Server"><b>ID</b> = número en el <b style="color:#eb2828">cuadro rojo</b><br><b>Server</b> = número entre paréntesis en el <b style="color:#c9a000">cuadro amarillo</b><br><small>Perfil del juego → toca tu foto</small></span></span></label><input id="zona" class="in-sv" inputmode="numeric" placeholder="Ej: 5967"></div>
         </div>
         <label for="nick">Nick (opcional)</label>
         <input id="nick" placeholder="Tu nombre en el juego">
@@ -172,6 +179,7 @@
           <div class="tot"><span>Total</span><span id="resTotal">S/ 0.00</span></div>
         </div>
         <button class="btn" id="comprar">Comprar por WhatsApp</button>
+        <p class="nota" style="margin:-4px 0 8px">¿No sabes tu ID? Pasa el mouse o toca el <b>?</b></p>
         <p class="nota">Te llevará a WhatsApp con tu pedido ya escrito</p>
       </aside>
     </div>
@@ -184,7 +192,7 @@
     <p class="sub">En tres pasitos 🐾</p>
     <div class="pasos-grid">
       <div class="paso"><img src="01-11-gatito-inspeccionando-diamante-con-lupa.png" alt=""><b>1. Elige tu paquete</b><p>Escoge la cantidad de diamantes que necesitas.</p></div>
-      <div class="paso"><img src="03-02-gatito-gris-saludando.png" alt=""><b>2. Escribe tu ID y zona</b><p>Los encuentras en tu perfil dentro del juego.</p></div>
+      <div class="paso"><img src="03-02-gatito-gris-saludando.png" alt=""><b>2. Escribe tu ID y Server</b><p>Los encuentras en tu perfil dentro del juego.</p></div>
       <div class="paso"><img src="02-09-gatito-coronado-con-diamante.png" alt=""><b>3. Paga y recibe</b><p>Te escribimos por WhatsApp, pagas y te llegan tus diamantes.</p></div>
     </div>
   </div>
@@ -217,7 +225,7 @@
   "nombre": "23 Diamantes",
   "detalle": "",
   "limite": "",
-  "precio": 1.99,
+  "precio": 2.1,
   "rec": false,
   "img": "imagenes de los paquetes/diamantes-1-gema-azul-clasica.png"
  },
@@ -226,7 +234,7 @@
   "nombre": "47 Diamantes",
   "detalle": "",
   "limite": "",
-  "precio": 3.5,
+  "precio": 3.6,
   "rec": false,
   "img": "imagenes de los paquetes/diamantes-1-gema-azul-clasica.png"
  },
@@ -235,7 +243,7 @@
   "nombre": "86 Diamantes",
   "detalle": "",
   "limite": "",
-  "precio": 5.5,
+  "precio": 5.87,
   "rec": false,
   "img": "imagenes de los paquetes/diamantes-2-tres-gemas-azules.png"
  },
@@ -244,7 +252,7 @@
   "nombre": "172 Diamantes",
   "detalle": "",
   "limite": "",
-  "precio": 9.99,
+  "precio": 11.63,
   "rec": false,
   "img": "imagenes de los paquetes/diamantes-2-tres-gemas-azules.png"
  },
@@ -253,7 +261,7 @@
   "nombre": "257 Diamantes",
   "detalle": "",
   "limite": "",
-  "precio": 15.75,
+  "precio": 16.33,
   "rec": false,
   "img": "imagenes de los paquetes/pila-de-diamantes-azules.png"
  },
@@ -262,7 +270,7 @@
   "nombre": "343 Diamantes",
   "detalle": "",
   "limite": "",
-  "precio": 20.75,
+  "precio": 21.1,
   "rec": false,
   "img": "imagenes de los paquetes/pila-de-diamantes-azules.png"
  },
@@ -271,7 +279,7 @@
   "nombre": "706 Diamantes",
   "detalle": "",
   "limite": "",
-  "precio": 40.55,
+  "precio": 44.23,
   "rec": true,
   "img": "imagenes de los paquetes/michi-naranja-lanzando-diamantes-azules.png"
  },
@@ -280,7 +288,7 @@
   "nombre": "1498 Diamantes",
   "detalle": "",
   "limite": "",
-  "precio": 81.45,
+  "precio": 87.12,
   "rec": false,
   "img": "imagenes de los paquetes/cofre-plateado-con-diamantes-azules-y-michi-negro-curioso.png"
  },
@@ -289,7 +297,7 @@
   "nombre": "2195 Diamantes",
   "detalle": "",
   "limite": "",
-  "precio": 114,
+  "precio": 124.48,
   "rec": false,
   "img": "imagenes de los paquetes/cofre-morado-con-diamantes-azules-y-michi-naranja.png"
  },
@@ -298,7 +306,7 @@
   "nombre": "3688 Diamantes",
   "detalle": "",
   "limite": "",
-  "precio": 147.3,
+  "precio": 200.74,
   "rec": false,
   "img": "imagenes de los paquetes/cofre-morado-con-michi-naranja-de-pie-y-diamante-azul.png"
  },
@@ -307,8 +315,8 @@
   "nombre": "5532 Diamantes",
   "detalle": "",
   "limite": "",
-  "precio": 295.42,
-  "rec": false,
+  "precio": 296.05,
+  "rec": true,
   "img": "imagenes de los paquetes/cofre-morado-con-michi-naranja-de-pie-y-diamante-azul.png"
  },
  {
@@ -316,7 +324,7 @@
   "nombre": "9288 Diamantes",
   "detalle": "",
   "limite": "",
-  "precio": 490.2,
+  "precio": 486.69,
   "rec": false,
   "img": "imagenes de los paquetes/cofre-morado-con-michi-naranja-de-pie-y-diamante-azul.png"
  },
@@ -325,7 +333,7 @@
   "nombre": "Paquete Semanal Élite",
   "detalle": "55 💎 + 20 cristales de aurora",
   "limite": "1 por semana",
-  "precio": 3.9,
+  "precio": 3.49,
   "rec": false,
   "img": "imagenes de los paquetes/pase-semanal-con-cinta-dorada-y-estrella.png"
  },
@@ -334,8 +342,8 @@
   "nombre": "Pase Semanal",
   "detalle": "80 💎 al instante + 20 💎 por día (7 días)",
   "limite": "7 días",
-  "precio": 7.5,
-  "rec": false,
+  "precio": 7.2,
+  "rec": true,
   "img": "imagenes de los paquetes/pase-semanal-con-cinta-dorada-y-estrella.png"
  },
  {
@@ -343,7 +351,7 @@
   "nombre": "Paquete Mensual Épico",
   "detalle": "275 💎 + 180 cristales de aurora",
   "limite": "1 por mes",
-  "precio": 16.5,
+  "precio": 16.33,
   "rec": false,
   "img": "imagenes de los paquetes/paquete-mensual-epico.png"
  },
@@ -352,7 +360,7 @@
   "nombre": "Pase Crepuscular",
   "detalle": "200 tickets al instante",
   "limite": "1 por cuenta",
-  "precio": 32.72,
+  "precio": 34.56,
   "rec": false,
   "img": "imagenes de los paquetes/pase-crepuscular.png"
  },
@@ -361,7 +369,7 @@
   "nombre": "172 Diamantes + Pase Semanal",
   "detalle": "252 💎 al instante + 20 💎 por día",
   "limite": "Con pase",
-  "precio": 16.75,
+  "precio": 18.73,
   "rec": false,
   "img": "imagenes de los paquetes/combos-1-diamante-y-dos-tarjetas.png"
  },
@@ -370,7 +378,7 @@
   "nombre": "257 Diamantes + Pase Semanal",
   "detalle": "337 💎 al instante + 20 💎 por día",
   "limite": "Con pase",
-  "precio": 21.49,
+  "precio": 23.43,
   "rec": false,
   "img": "imagenes de los paquetes/combos-2-caja-de-regalo-con-pases-y-diamantes.png"
  }
@@ -425,9 +433,9 @@
     const nick = document.getElementById('nick').value.trim();
     const pago = document.getElementById('pago').value;
     if (sel === null) return aviso('Elige un paquete de diamantes 💎');
-    if (!uid || !zona) return aviso('Escribe tu ID y tu zona 🐾');
+    if (!uid || !zona) return aviso('Escribe tu ID y tu Server 🐾');
     const pk = PAQUETES[sel];
-    const msg = `¡Hola Michystore! 💗 Quiero comprar:\n\n💎 ${pk.nombre}`+(pk.detalle?` (${pk.detalle})`:'')+` - ${MONEDA}${pk.precio.toFixed(2)}\n🆔 ID: ${uid} (${zona})` + (nick ? `\n👤 Nick: ${nick}` : '') + `\n💳 Pago: ${pago}`;
+    const msg = `¡Hola Michystore! 💗 Quiero comprar:\n\n💎 ${pk.nombre}`+(pk.detalle?` (${pk.detalle})`:'')+` - ${MONEDA}${pk.precio.toFixed(2)}\n🆔 ID: ${uid}  |  Server: ${zona}` + (nick ? `\n👤 Nick: ${nick}` : '') + `\n💳 Pago: ${pago}`;
     if (!WHATSAPP) return aviso('El número de WhatsApp aún no está configurado');
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
   };
